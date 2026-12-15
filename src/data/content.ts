@@ -411,7 +411,7 @@ export const content: Record<Locale, ContentShape> = {
       {
         degree: "M.S. in Computer Science",
         org: "Stony Brook University (SUNY)",
-        period: "Graduated August 2026",
+        period: "Graduated June 2026",
         gpa: "GPA 3.92/4.0",
       },
       {
@@ -807,7 +807,7 @@ export const content: Record<Locale, ContentShape> = {
       {
         degree: "컴퓨터과학 석사",
         org: "Stony Brook University (SUNY)",
-        period: "2026년 8월 졸업",
+        period: "2026년 6월 졸업",
         gpa: "GPA 3.92/4.0",
       },
       {
