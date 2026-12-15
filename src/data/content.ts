@@ -235,18 +235,6 @@ export const content: Record<Locale, ContentShape> = {
         },
         projects: [
           {
-            title: "Internal Policy RAG Chatbot for Employees (LG Electronics AX School)",
-            period: "2026.11",
-            bullets: [
-              "Led a team building a RAG chatbot that answers employees' questions from internal policy documents (code of conduct, ethics, tax, anti-bribery).",
-              "Designed the PRD and the prompt specification (input/output format and examples).",
-              "Converted PDFs to Markdown with MarkItDown instead of feeding them in raw, to save tokens.",
-              "Deployed with GitHub Actions.",
-            ],
-            tags: ["RAG", "LLM", "Prompt Design", "MarkItDown", "GitHub Actions", "Team Lead"],
-            links: {},
-          },
-          {
             title: "Satellite Imagery Pipeline & Climate Dashboard",
             period: "2025.06 – 2025.08",
             bullets: [
@@ -269,6 +257,88 @@ export const content: Record<Locale, ContentShape> = {
             tags: ["Computer Vision", "PyTorch", "OpenCV", "DeepLabV3+", "Deployed Product"],
             award: "Provost's Award, SUNY AI Research Challenge 2025",
             links: {},
+          },
+        ],
+      },
+      {
+        label: "LG Electronics AX School (2026.10 – )",
+        featured: {
+          title: "AI Agents for End-of-Life Parts Inventory Risk",
+          period: "2026.11 – 2026.12",
+          bullets: [
+            "Agent design: Led a 6-person team building n8n agents for each department plus a coordination agent that decides the order of their decisions.",
+            "Data analysis: Joined production plans, BOMs, inventory, and open orders to estimate KRW 957M in expected losses, and found KRW 377M double-counted across shared parts.",
+            "Manufacturing domain: Showed that for shared parts the order of department decisions changes the savings, and laid out a path to cut about KRW 500M (an estimate pending approvals).",
+            "Human in the loop: Code computes every amount, the LLM drafts proposals with supporting metrics, and actions above an amount threshold go to a person for approval.",
+          ],
+          tags: ["AI Agents", "Multi-agent", "n8n", "Gemini", "Data Analysis", "Manufacturing", "Team Lead"],
+          slides: [
+            {
+              title: "Problem & Data",
+              bullets: [
+                "A refrigerator and washing machine plant is phasing out models: 9 models, 53 parts, and a 26-week production plan (course dataset).",
+                "Linked production plans and BOMs by model number, and inventory and open orders by part number: KRW 957M in expected losses, 79% of it in orders not yet delivered.",
+                "Counting each part once instead of once per model removed KRW 377M of double counting across 5 shared parts.",
+                "Flagged 58-day-old stock counts, a new model with no BOM, and a model with no end-of-life date instead of guessing.",
+              ],
+            },
+            {
+              title: "Why a Coordination Agent",
+              bullets: [
+                "The losses involve production design, production control, materials, purchasing, and sales, and each department sees a different fix.",
+                "Production design works with sales to judge whether extra production can use up parts; purchasing and materials decide on stock recounts and negotiate cancellations with suppliers.",
+                "Shared parts make the order matter: applying substitute parts first shrinks the cancellation candidates from 14 orders (KRW 231M) to 11 (KRW 151M), and extra production combined with order cuts would leave 900 PCBs and 1,500 drums short.",
+                "A coordination agent above the department agents decides what to ask whom and in what order, and replans when answers arrive (up to 3 times after a rejection).",
+              ],
+            },
+            {
+              title: "Agent Architecture",
+              bullets: [
+                "A main workflow (109 nodes) computes the loss once; purchasing (50), production (54), and substitute-part (35) sub-workflows propose department actions.",
+                "Code: amounts, shortages, and net savings. LLM (Gemini): classification, substitute matching, and negotiation drafts with supporting metrics. People: approve, reject, or edit quantities.",
+                "Approval tiers come from the amount distribution: of 14 actions worth KRW 665M, 3 go to senior approval, 7 to department approval, and 4 are batched.",
+                "Tested with a normal input, a broken one (missing BOM rows stop at the input check), and an ambiguous one (a negotiation is put on hold).",
+              ],
+            },
+            {
+              title: "Results & Feedback",
+              bullets: [
+                "Savings path of about KRW 500M out of KRW 957M: substitute parts KRW 128M (applied) + cancellations KRW 151M + negotiations KRW 219M (pending approval and supplier agreement).",
+                "Mentor review: data analysis and problem definition were already at a professional level, but the agent was early-stage, so we split the sub-agents and added coordination and replanning.",
+                "At the final presentation, an industry judge confirmed that practitioners spend most of their time in cross-department meetings, the problem the coordination agent targets.",
+              ],
+            },
+          ],
+        },
+        projects: [
+          {
+            title: "LENS — Internal Policy RAG Chatbot",
+            period: "2026.10 – 2026.12",
+            bullets: [
+              "Deployment: Built a RAG chatbot over 4 internal policies and auto-deployed it to the web with GitHub Actions.",
+              "Cost: Prompt caching cut the cost of re-sending the documents by 95% on cache hits.",
+              "Evaluation: Measured retrieval with 49 test questions written by Gemini and ChatGPT; adding expected questions to each clause raised correct-clause retrieval from 33% to 51%.",
+              "Reliability: Questions the policies don't cover now get \"no matching rule found\" instead of an unrelated clause (0 → 9 of 10).",
+            ],
+            tags: ["RAG", "Claude", "Prompt Caching", "Evaluation", "GitHub Actions"],
+            links: {
+              demo: "https://sojeongshin.github.io/lg-norm-guide/",
+              code: "https://github.com/SojeongShin/lg-norm-guide",
+            },
+          },
+          {
+            title: "Production Defect Analysis with SQL",
+            period: "2026.11",
+            bullets: [
+              "SQL analysis (individual): Joined a month of production results with hourly equipment sensor data in PostgreSQL (11 tables, synthetic data).",
+              "Set a daily defect-rate threshold (mean + 2σ) with CTEs and flagged the days that exceeded it.",
+              "Finding: A drum welder's temperature crossed its limit about 54 hours before the actual breakdown.",
+              "Proposed hourly sensor and per-shift defect monitoring, with consecutive-reading rules to reduce false alarms.",
+            ],
+            tags: ["SQL", "PostgreSQL", "pandas", "Manufacturing Data"],
+            links: {
+              code: "https://github.com/SojeongShin/production-db-python-mini-project",
+            },
           },
         ],
       },
@@ -561,18 +631,6 @@ export const content: Record<Locale, ContentShape> = {
         },
         projects: [
           {
-            title: "임직원용 사내 정책 RAG 챗봇 (LG전자 AX School)",
-            period: "2026.11",
-            bullets: [
-              "행동강령·윤리규범·세금·뇌물 정책 문서로 임직원 질문에 답하는 RAG 챗봇을 만드는 팀을 리드했습니다.",
-              "PRD와 프롬프트 명세(입출력 형식·예시)를 설계했습니다.",
-              "토큰을 아끼기 위해 PDF를 그대로 넣지 않고 MarkItDown으로 변환해 전처리했습니다.",
-              "GitHub Actions로 배포했습니다.",
-            ],
-            tags: ["RAG", "LLM", "프롬프트 설계", "MarkItDown", "GitHub Actions", "팀 리딩"],
-            links: {},
-          },
-          {
             title: "위성영상 처리 파이프라인 및 기후 모니터링 대시보드",
             period: "2025.06 – 2025.08",
             bullets: [
@@ -595,6 +653,88 @@ export const content: Record<Locale, ContentShape> = {
             tags: ["컴퓨터 비전", "PyTorch", "OpenCV", "DeepLabV3+", "배포된 제품"],
             award: "Provost's Award, SUNY AI Research Challenge 2025",
             links: {},
+          },
+        ],
+      },
+      {
+        label: "LG전자 AX School (2026.10 – )",
+        featured: {
+          title: "단종 위험재고 해결 AI 에이전트",
+          period: "2026.11 – 2026.12",
+          bullets: [
+            "에이전트 설계: 6인 팀 리더로, 부서별 에이전트와 그 결정 순서를 정하는 조율 에이전트를 n8n으로 구현했습니다.",
+            "데이터 분석: 생산계획·BOM·재고·발주 데이터를 연결해 단종 예상 손실 9.57억 원을 산정하고, 공용 부품 중복 집계 3.77억 원을 찾았습니다.",
+            "제조 도메인 이해: 공용 부품은 부서의 결정 순서에 따라 감축액이 달라지는 구조를 찾아, 예상 손실 중 약 5억 원을 줄이는 경로를 도출했습니다(승인 전 예상치 포함).",
+            "사람 승인 설계: 금액은 코드가 계산하고, LLM은 근거 지표를 붙인 협의안 초안을 쓰며, 일정 금액 이상의 조치는 담당자 승인을 거칩니다.",
+          ],
+          tags: ["AI 에이전트", "멀티 에이전트", "n8n", "Gemini", "데이터 분석", "제조", "팀 리딩"],
+          slides: [
+            {
+              title: "문제와 데이터",
+              bullets: [
+                "냉장고·세탁기 공장에서 단종을 앞둔 모델의 부품 재고 문제입니다. 모델 9개, 부품 53종, 26주 생산계획(과정 제공 데이터).",
+                "생산계획·BOM은 모델번호로, 재고·발주는 부품번호로 연결했습니다. 예상 손실은 9.57억 원이고, 그중 79%가 아직 입고되지 않은 발주입니다.",
+                "모델별이 아니라 부품별로 한 번씩 세어, 공용 부품 5개에서 생긴 중복 3.77억 원을 걸러냈습니다.",
+                "58일 지난 재고 실사, BOM이 없는 신모델, 단종일이 없는 모델은 추측하지 않고 따로 표시했습니다.",
+              ],
+            },
+            {
+              title: "왜 조율 에이전트인가",
+              bullets: [
+                "손실에는 생산설계·생산관리·자재·구매·영업이 얽혀 있고, 부서마다 보는 해법이 다릅니다.",
+                "생산설계는 영업과 협의해 추가 생산으로 부품을 소진할 수 있는지 판단하고, 구매·자재는 재고 실사 요청과 협력사 협의로 발주 취소를 검토합니다.",
+                "공용 부품 때문에 순서가 중요합니다. 대체 부품을 먼저 반영하면 취소 후보가 14건 2.31억 원에서 11건 1.51억 원으로 바뀌고, 추가 생산과 발주 감량을 함께 하면 PCB 900개와 드럼 1,500개가 부족해집니다.",
+                "그래서 부서별 에이전트 위에 조율 에이전트를 두었습니다. 무엇을 누구에게 어떤 순서로 물을지 정하고, 답이 오면 다시 계획합니다(반려 시 최대 3회).",
+              ],
+            },
+            {
+              title: "에이전트 구조",
+              bullets: [
+                "메인 워크플로(109노드)가 손실을 한 번 계산하고, 구매(50)·생산(54)·대체부품(35) 서브 워크플로가 부서별 조치를 제안합니다.",
+                "코드: 금액·결품·순절감 계산. LLM(Gemini): 분류, 대체 부품 매칭, 근거 지표를 붙인 협상안 초안. 사람: 승인·반려·수량 수정.",
+                "승인 구간은 금액 분포로 정합니다. 조치 14건 6.65억 원 중 3건은 상위 결재, 7건은 부서 승인, 4건은 소액 일괄 처리입니다.",
+                "정상 입력, 문제 입력(BOM 행 누락 → 입력 검사에서 중단), 애매한 입력(협상 → 보류) 세 가지로 시험했습니다.",
+              ],
+            },
+            {
+              title: "결과와 피드백",
+              bullets: [
+                "예상 손실 9.57억 원 중 약 5억 원 감축 경로: 대체 부품 1.28억 원(반영) + 발주 취소 1.51억 원 + 협상 2.19억 원(승인·공급사 합의 전).",
+                "멘토링: 데이터 분석과 문제 정의는 이미 현업 수준이지만 에이전트는 초기 단계라는 평가를 받고, 서브 에이전트를 나누고 조율·재계획 구조를 더했습니다.",
+                "최종 발표에서 현업 심사위원께서, 조율 에이전트가 겨냥한 부서 간 회의와 협의가 실제 현업에서도 가장 많은 시간을 쓰는 부분이라고 답해 주셨습니다.",
+              ],
+            },
+          ],
+        },
+        projects: [
+          {
+            title: "LENS — 사내 규정 RAG 챗봇",
+            period: "2026.10 – 2026.12",
+            bullets: [
+              "실행·배포: 사내 규정 4종으로 답하는 RAG 챗봇을 만들고, GitHub Actions로 웹에 자동 배포했습니다.",
+              "비용: 프롬프트 캐싱으로 문서 재입력 비용을 95% 줄였습니다(캐시 적중 시).",
+              "평가 기반 개선: Gemini·ChatGPT로 만든 평가 질문 49개로 검색을 측정하고, 조항별 예상 질문을 붙여 정답 조항 검색률을 33%에서 51%로 올렸습니다.",
+              "신뢰성: 규정에 없는 질문에 엉뚱한 조항 대신 \"관련 규정을 찾지 못했다\"고 안내합니다(10개 중 0 → 9).",
+            ],
+            tags: ["RAG", "Claude", "프롬프트 캐싱", "평가", "GitHub Actions"],
+            links: {
+              demo: "https://sojeongshin.github.io/lg-norm-guide/",
+              code: "https://github.com/SojeongShin/lg-norm-guide",
+            },
+          },
+          {
+            title: "생산 데이터 SQL 불량 분석",
+            period: "2026.11",
+            bullets: [
+              "SQL 분석(개인): PostgreSQL로 한 달 생산 실적과 1시간 단위 설비 센서 데이터를 연결했습니다(테이블 11개, 합성 데이터).",
+              "라인별 일 불량률 기준(평균 + 2σ)을 CTE로 계산해 기준을 넘은 날을 찾았습니다.",
+              "발견: 드럼 용접기의 온도가 실제 고장보다 약 54시간 먼저 기준을 넘었습니다.",
+              "센서는 1시간, 불량률은 교대 단위로 감시하고, 연속 조건으로 오경보를 줄이자고 제안했습니다.",
+            ],
+            tags: ["SQL", "PostgreSQL", "pandas", "제조 데이터"],
+            links: {
+              code: "https://github.com/SojeongShin/production-db-python-mini-project",
+            },
           },
         ],
       },
